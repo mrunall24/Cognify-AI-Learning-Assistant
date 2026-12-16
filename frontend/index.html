@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a09"><title>Cognify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("cognify-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">📖</span><span>Cognify</span><span class="brand-ai">AI</span></a>
+    <nav><a href="#create">Create</a><a href="#result">Study material</a><a href="#testArea">Practice test</a><a href="#vivaSection">AI Viva</a></nav>
+    <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="toggle-sun" aria-hidden="true">☀</span><span class="toggle-track"><span class="toggle-knob"></span></span><span class="toggle-moon" aria-hidden="true">☾</span></button><a class="top-cta" href="#create">Get started <span>↗</span></a></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <span class="eyebrow"><i></i> YOUR INTELLIGENT KNOWLEDGE COMPANION ✨</span>
+        <h1>Study smarter.<br><span>Learn better.</span></h1>
+        <p>Turn your study material into clear notes, smart tests and focused revision — powered by AI.</p>
+        <a class="primary-link" href="#create">Start learning <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="study-illustration.png" alt="" /></div>
+    </section>
+
+    <section class="intro" id="create">
+      <div><span class="section-kicker">01 / GET STARTED</span><h2>What would you like to learn?</h2><p>Enter your topic and choose how you'd like to practise.</p></div>
+    </section>
+
+    <section class="create-card">
+      <div class="form-grid">
+        <div class="form-group"><label for="studentClass">LEARNING LEVEL</label><select id="studentClass"><option value="School">School</option><option value="College">College</option><option value="University">University</option><option value="Competitive Exam">Competitive Exam</option><option value="Professional">Professional</option><option value="General">General</option></select></div>
+        <div class="form-group"><label for="subject">SUBJECT / AREA</label><input type="text" id="subject" placeholder="e.g. Computer Science"></div>
+        <div class="form-group full"><label for="chapter">TOPIC / CHAPTER</label><input type="text" id="chapter" placeholder="e.g. Python Basics, Human Body, Accounting"></div>
+        <div class="form-group"><label for="difficulty">DIFFICULTY</label><select id="difficulty"><option value="Easy">Easy</option><option value="Medium" selected>Medium</option><option value="Hard">Hard</option></select></div>
+        <div class="form-group"><label for="pdfFile">UPLOAD A PDF <span class="optional">OPTIONAL</span></label><label class="upload-box" for="pdfFile"><input type="file" id="pdfFile" accept=".pdf"><span class="upload-icon">↑</span><span id="pdfLabel">Choose a PDF file</span></label></div>
+      </div>
+      <div class="form-actions"><span class="privacy-note">Your topic. Your pace. Your learning.</span><div class="buttons"><button class="secondary-button" onclick="generateTest()">Create 20-question test</button><button class="primary-button" onclick="generateStudy()">Generate study material <span>↗</span></button></div></div>
+    </section>
+
+    <section class="intro" id="vivaSection">
+      <div><span class="section-kicker">03 / SPEAK YOUR KNOWLEDGE</span><h2>AI Viva Practice</h2><p>Prepare for oral exams with a Gemini-powered AI examiner.</p></div>
+    </section>
+    <section class="create-card viva-card">
+      <div class="viva-intro"><div class="viva-icon">🎙</div><div><h3>Practice explaining what you know.</h3><p>Start a text-based viva. Cognify will ask one question at a time, evaluate your answers and prepare a performance report.</p></div></div>
+      <div class="form-grid viva-settings">
+        <div class="form-group"><label for="vivaQuestionCount">NUMBER OF QUESTIONS</label><select id="vivaQuestionCount"><option value="5" selected>5 Questions</option><option value="10">10 Questions</option><option value="15">15 Questions</option><option value="20">20 Questions</option></select></div>
+      </div>
+      <div class="form-actions"><span class="privacy-note">Uses the subject, topic and difficulty selected above.</span><div class="buttons"><button class="primary-button" id="startVivaButton" type="button" onclick="startViva()">Start AI Viva <span>↗</span></button></div></div>
+      <div id="vivaWorkspace" class="viva-workspace" hidden></div>
+    </section>
+
+    <section class="output-section" id="result-section"><div class="output-heading" id="result-heading"><div><span class="section-kicker">02 / YOUR KNOWLEDGE SPACE</span><h2>Ready when you are.</h2></div></div><section id="result" class="result-box"><div class="empty-result"><div class="empty-symbol">✦</div><div><h3>Your study material will appear here.</h3><p>Start by entering a subject and topic above, or upload a PDF to create your learning material.</p></div></div></section></section>
+    <section id="testArea"></section>
+    <footer><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">📖</span><span>Cognify</span><span class="brand-ai">AI</span></a><span>TURN INFORMATION INTO UNDERSTANDING.</span></footer>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      function syncThemeButton() {
+        const light = root.dataset.theme === "light";
+        toggle.classList.toggle("is-light", light);
+        toggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+        toggle.setAttribute("aria-pressed", String(light));
+      }
+      toggle.addEventListener("click", () => {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = next;
+        try { localStorage.setItem("cognify-theme", next); } catch (e) {}
+        syncThemeButton();
+      });
+      syncThemeButton();
+    })();
+  </script>
+  <script>
+    const pdfInput = document.getElementById('pdfFile');
+    pdfInput.addEventListener('change', () => { document.getElementById('pdfLabel').textContent = pdfInput.files[0]?.name || 'Choose a PDF file'; });
+  </script>
+</body>
+</html>

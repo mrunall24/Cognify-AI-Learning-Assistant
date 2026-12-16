@@ -1,0 +1,16 @@
+# Environment variables and secrets
+.env
+.env.*
+
+# Python environment and cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node dependencies
+node_modules/
+
+# System files
+.DS_Store
+Thumbs.db
